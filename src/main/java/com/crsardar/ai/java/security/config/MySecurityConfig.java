@@ -1,4 +1,4 @@
-package com.crsardar.ai.java.configs;
+package com.crsardar.ai.java.security.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

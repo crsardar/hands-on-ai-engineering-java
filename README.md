@@ -8,4 +8,4 @@ Hands On AI Engineering: Java
     
 ### SwaggerUI
 
-    http://127.0.0.1:8001/spring-ai/swagger-ui/index.html#/
+    http://127.0.0.1:8001/spring-ai/swagger-ui/index.html
