@@ -3,6 +3,7 @@ package com.crsardar.ai.java.ai.config;
 import io.micrometer.observation.ObservationRegistry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.client.advisor.ToolCallingAdvisor;
 import org.springframework.ai.chat.client.advisor.observation.AdvisorObservationConvention;
 import org.springframework.ai.chat.client.observation.ChatClientObservationConvention;
@@ -53,7 +54,7 @@ public class GeminiModelConfigurer {
     @Bean
     @Primary
     public ChatClient geminiChatClient(@Qualifier("geminiChatModel") ChatModel chatModel,
-                                      ChatClientBuilderConfigurer configurer,
+                                      ChatClientBuilderConfigurer chatClientBuilderConfigurer,
                                       ObjectProvider<ObservationRegistry> observationRegistry,
                                       ObjectProvider<ChatClientObservationConvention> chatClientObservationConvention,
                                       ObjectProvider<AdvisorObservationConvention> advisorObservationConvention,
@@ -69,8 +70,9 @@ public class GeminiModelConfigurer {
 
         log.info("geminiChatClient(): Initializing GeminiChatClient");
 
-        return configurer
+        return chatClientBuilderConfigurer
                 .configure(chatClientBuilder)
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 

@@ -1,0 +1,73 @@
+{
+  "metadata" : {
+    "empty" : false,
+    "id" : "UaEYa5WfFIP63LUPvcHBuAU",
+    "model" : "gemini-3.5-flash-lite",
+    "promptMetadata" : [ ],
+    "rateLimit" : {
+      "requestsLimit" : 0,
+      "requestsRemaining" : 0,
+      "requestsReset" : "PT0S",
+      "tokensLimit" : 0,
+      "tokensRemaining" : 0,
+      "tokensReset" : "PT0S"
+    },
+    "usage" : {
+      "promptTokens" : 15,
+      "completionTokens" : 8,
+      "totalTokens" : 23,
+      "nativeUsage" : {
+        "completion_tokens" : 8,
+        "prompt_tokens" : 15,
+        "total_tokens" : 23,
+        "valid" : true
+      }
+    }
+  },
+  "result" : {
+    "metadata" : {
+      "contentFilters" : [ ],
+      "empty" : true,
+      "finishReason" : "STOP"
+    },
+    "output" : {
+      "media" : [ ],
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "role" : "assistant",
+        "messageType" : "ASSISTANT",
+        "finishReason" : "STOP",
+        "refusal" : "",
+        "index" : 0,
+        "annotations" : [ { } ],
+        "id" : "UaEYa5WfFIP63LUPvcHBuAU",
+        "reasoningContent" : ""
+      },
+      "text" : "There are ten words in this response.",
+      "toolCalls" : [ ]
+    }
+  },
+  "results" : [ {
+    "metadata" : {
+      "contentFilters" : [ ],
+      "empty" : true,
+      "finishReason" : "STOP"
+    },
+    "output" : {
+      "media" : [ ],
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "role" : "assistant",
+        "messageType" : "ASSISTANT",
+        "finishReason" : "STOP",
+        "refusal" : "",
+        "index" : 0,
+        "annotations" : [ { } ],
+        "id" : "UaEYa5WfFIP63LUPvcHBuAU",
+        "reasoningContent" : ""
+      },
+      "text" : "There are ten words in this response.",
+      "toolCalls" : [ ]
+    }
+  } ]
+}

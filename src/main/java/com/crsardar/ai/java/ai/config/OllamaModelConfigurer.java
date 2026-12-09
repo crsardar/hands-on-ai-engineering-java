@@ -3,6 +3,7 @@ package com.crsardar.ai.java.ai.config;
 import io.micrometer.observation.ObservationRegistry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.client.advisor.ToolCallingAdvisor;
 import org.springframework.ai.chat.client.advisor.observation.AdvisorObservationConvention;
 import org.springframework.ai.chat.client.observation.ChatClientObservationConvention;
@@ -49,7 +50,7 @@ public class OllamaModelConfigurer {
 
     @Bean
     public ChatClient ollamaChatClient(@Qualifier("ollamaChatModel") ChatModel chatModel,
-                                       ChatClientBuilderConfigurer configurer,
+                                       ChatClientBuilderConfigurer chatClientBuilderConfigurer,
                                        ObjectProvider<ObservationRegistry> observationRegistry,
                                        ObjectProvider<ChatClientObservationConvention> chatClientObservationConvention,
                                        ObjectProvider<AdvisorObservationConvention> advisorObservationConvention,
@@ -65,8 +66,9 @@ public class OllamaModelConfigurer {
 
         log.info("ollamaChatClient(): Initializing OllamaChatClient");
 
-        return configurer
+        return chatClientBuilderConfigurer
                 .configure(chatClientBuilder)
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 }
