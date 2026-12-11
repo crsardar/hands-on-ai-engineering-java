@@ -45,6 +45,7 @@ public class OllamaModelConfigurer {
                         .model(OLLAMA_CHAT_MODEL)
                         .temperature(OLLAMA_TEMPERATURE)
                         .build())
+                .httpClientBuilderCustomizer(b -> b.interceptor(new LlmHttpLoggingInterceptor("ollama")))
                 .build();
     }
 

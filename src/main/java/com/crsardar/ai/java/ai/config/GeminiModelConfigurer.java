@@ -7,7 +7,9 @@ import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.client.advisor.ToolCallingAdvisor;
 import org.springframework.ai.chat.client.advisor.observation.AdvisorObservationConvention;
 import org.springframework.ai.chat.client.observation.ChatClientObservationConvention;
+import org.springframework.ai.chat.messages.AbstractMessage;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.model.chat.client.autoconfigure.ChatClientBuilderConfigurer;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
@@ -17,6 +19,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+import org.springframework.core.Ordered;
+
+import java.util.stream.Collectors;
 
 @Slf4j
 @Configuration
@@ -47,6 +52,7 @@ public class GeminiModelConfigurer {
                         .model(GEMINI_MODEL)
                         .temperature(GEMINI_MODEL_TEMPERATURE)
                         .build())
+                .httpClientBuilderCustomizer(b -> b.interceptor(new LlmHttpLoggingInterceptor("gemini")))
                 .build();
     }
 
@@ -54,11 +60,11 @@ public class GeminiModelConfigurer {
     @Bean
     @Primary
     public ChatClient geminiChatClient(@Qualifier("geminiChatModel") ChatModel chatModel,
-                                      ChatClientBuilderConfigurer chatClientBuilderConfigurer,
-                                      ObjectProvider<ObservationRegistry> observationRegistry,
-                                      ObjectProvider<ChatClientObservationConvention> chatClientObservationConvention,
-                                      ObjectProvider<AdvisorObservationConvention> advisorObservationConvention,
-                                      ObjectProvider<ToolCallingAdvisor.Builder<?>> toolCallingAdvisorBuilder) {
+                                       ChatClientBuilderConfigurer chatClientBuilderConfigurer,
+                                       ObjectProvider<ObservationRegistry> observationRegistry,
+                                       ObjectProvider<ChatClientObservationConvention> chatClientObservationConvention,
+                                       ObjectProvider<AdvisorObservationConvention> advisorObservationConvention,
+                                       ObjectProvider<ToolCallingAdvisor.Builder<?>> toolCallingAdvisorBuilder) {
 
         ChatClient.Builder chatClientBuilder = ChatClient.builder(
                 chatModel,
